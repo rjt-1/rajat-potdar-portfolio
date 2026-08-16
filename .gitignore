@@ -1,0 +1,25 @@
+# Dependencies and Next.js build output
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local environment settings — never commit credentials
+.env
+.env.*
+!.env.example
+
+# Local Prisma databases and their journals
+prisma/*.db
+prisma/*.db-journal
+
+# Logs and local deployment settings
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vercel/
+

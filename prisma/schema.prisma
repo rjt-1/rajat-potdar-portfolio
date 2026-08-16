@@ -1,0 +1,167 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String   @default("Rajat Potdar")
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Profile {
+  id           String   @id @default(cuid())
+  fullName     String   @default("Rajat Purnanand Potdar")
+  tagline      String   @default("Final-Year Student | Java Backend & Full-Stack Developer")
+  bio          String
+  college      String   @default("MIT – Maharashtra Institute of Technology, Chhatrapati Sambhajinagar")
+  location     String   @default("Chhatrapati Sambhajinagar, Maharashtra, India")
+  email        String   @default("rajatpotdar.dev@gmail.com")
+  phone        String?  @default("+91 98765 43210")
+  availableFor String   @default("Full-time Roles & Internships")
+  resumeUrl    String?  @default("/resume.pdf")
+  avatarUrl    String?  @default("/avatar.png")
+  githubUrl    String?  @default("https://github.com/rajatpotdar")
+  linkedinUrl  String?  @default("https://linkedin.com/in/rajatpotdar")
+  twitterUrl   String?  @default("https://twitter.com/rajatpotdar")
+  leetcodeUrl  String?  @default("https://leetcode.com/rajatpotdar")
+  yearsOfExp   String   @default("Final-Year Student")
+  projectsDone Int      @default(15)
+  dsaSolved    Int      @default(380)
+  updatedAt    DateTime @updatedAt
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // "Backend", "Frontend", "Database & Cloud", "Core CS & DSA"
+  proficiency Int      @default(85)
+  iconName    String?
+  featured    Boolean  @default(true)
+  orderIndex  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id           String   @id @default(cuid())
+  type         String   // "EDUCATION" | "EXPERIENCE" | "TRAINING"
+  title        String
+  organization String
+  location     String?
+  startDate    String
+  endDate      String
+  current      Boolean  @default(false)
+  description  String
+  technologies String?
+  orderIndex   Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  tagline     String
+  description String
+  iconName    String
+  features    String   // newline separated features
+  orderIndex  Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  tagline      String
+  description  String
+  architecture String?
+  category     String   // "Backend Systems", "Full-Stack Web", "Microservices", "Open Source"
+  imageUrl     String
+  galleryUrls  String?
+  techStack    String
+  githubUrl    String?
+  liveUrl      String?
+  featured     Boolean  @default(false)
+  orderIndex   Int      @default(0)
+  published    Boolean  @default(true)
+  metrics      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model BlogPost {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  summary    String
+  content    String
+  coverImage String?
+  category   String   // "Java & Spring", "System Design", "Databases", "Career"
+  tags       String
+  readTime   String   @default("5 min read")
+  published  Boolean  @default(true)
+  views      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Certification {
+  id            String   @id @default(cuid())
+  title         String
+  issuer        String
+  issueDate     String
+  credentialUrl String?
+  imageUrl      String?
+  category      String   @default("Certification") // "Certification", "Award", "Hackathon"
+  orderIndex    Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Testimonial {
+  id           String   @id @default(cuid())
+  name         String
+  role         String
+  organization String
+  content      String
+  avatarUrl    String?
+  rating       Int      @default(5)
+  orderIndex   Int      @default(0)
+  approved     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSetting {
+  id               String   @id @default(cuid())
+  siteTitle        String   @default("Rajat Purnanand Potdar | Java Backend & Full-Stack Developer")
+  siteDescription   String   @default("Portfolio of Rajat Purnanand Potdar - Final-Year Engineering Student at MIT & Java Full-Stack Developer.")
+  keywords         String   @default("Java Developer, Spring Boot, Backend, Full Stack, Rajat Potdar, MIT Chhatrapati Sambhajinagar")
+  primaryAccent    String   @default("emerald")
+  allowContactForm Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+}
